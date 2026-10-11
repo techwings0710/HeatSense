@@ -1,0 +1,6 @@
+binary_parser_shape: (366, 31, 31)
+nearest_grid_mumbai: (19.5, 72.5)
+test_model_mae: 0.032
+test_model_r2: 1.0
+forecast_rows: 7
+heatwave_logic_46C: Heatwave
