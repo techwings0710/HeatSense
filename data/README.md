@@ -1,17 +1,9 @@
 # Data folder
 
-`raw/` is intentionally empty in the source bundle.
+`raw/` contains the checked-in IMD daily maximum-temperature GRDs for 2010–2024,
+named `IMD_TMAX_YYYY.grd`. These are original annual files from the
+[IMD 1-degree maximum temperature archive](https://imdpune.gov.in/cmpg/Griddata/Max_1_Bin.html).
 
-The application downloads official IMD annual Tmax files directly from the IMD Pune archive and caches them here as:
-
-```text
-raw/IMD_TMAX_YYYY.grd
-```
-
-This avoids packaging third-party data files inside the code archive while preserving provenance.
-
-To fetch data:
-
-```bash
-python scripts/fetch_imd.py --start 2010 --end 2024
-```
+The research CLI reads the local files directly and records their SHA-256 checksums in its
+outputs. Write derived CSV and JSON files outside the raw directory. For the local example,
+see the [repository README](../README.md).

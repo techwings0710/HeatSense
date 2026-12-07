@@ -1,17 +1,12 @@
 import calendar
-import sys
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-
-from heatwave import climatology, attach_departure, imd_heatwave_status
-from imd_data import parse_tmax_binary, nearest_grid
-from model import train_forecast
-from signal_processing import butterworth_lowpass, fft_spectrum
+from heatsense.heatwave import attach_departure, climatology, imd_heatwave_status
+from heatsense.imd import nearest_grid, parse_tmax_binary
+from heatsense.model import train_forecast
+from heatsense.signal_processing import butterworth_lowpass, fft_spectrum
 
 
 def fake_binary(year: int):
@@ -19,7 +14,7 @@ def fake_binary(year: int):
     t = np.arange(nday)
     base = 33 + 5 * np.sin(2*np.pi*t/365.25)
     arr = np.repeat(base[:,None,None], 31, axis=1)
-    arr = np.repeat(arr, 31, axis=2).astype(np.float32)
+    arr = np.repeat(arr, 31, axis=2).astype("<f4")
     return arr.tobytes()
 
 
